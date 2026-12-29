@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
+
+    <title>Aura Gemini AI - Your AI Assistant</title>
+
+    <meta name="description" content="Meet Aura Gemini AI, your intelligent assistant for learning, creativity, coding and productivity.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="{{ url_for('main.home') }}" class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 100 100" class="gemini-logo" aria-label="Aura Gemini logo" role="img">
+                    <defs>
+                        <linearGradient id="geminiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="28%" stop-color="#4285f4"/>
+                            <stop offset="53%" stop-color="#34a853"/>
+                            <stop offset="76%" stop-color="#fbbc05"/>
+                            <stop offset="100%" stop-color="#ef4444"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#geminiGradient)" d="M50 0 C55 0 57 22 67 33 C77 43 98 45 100 50 C98 55 77 57 67 67 C57 77 55 100 50 100 C45 100 43 77 33 67 C23 57 2 55 0 50 C2 45 23 43 33 33 C43 23 45 0 50 0 Z"/>
+                </svg>
+            </span>
+            <span>Aura <span class="logo-gradient">Gemini AI</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="{{ url_for('main.home') }}">Home</a>
+            <a href="{{ url_for('main.about') }}">About</a>
+            <a href="{{ url_for('main.contact') }}">Contact</a>
+            <a href="{{ url_for('main.chat') }}" class="nav-cta">Start Chatting ↗</a>
+        </nav>
+
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    ✦ Your Intelligent AI Companion
+                </div>
+
+                <h1>
+                    Meet Your<br>
+                    <span class="gradient-text">AI Assistant</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore ideas, solve problems, write content and learn
+                    something new. Everything you need in one intelligent
+                    AI workspace.
+                </p>
+
+                <a href="{{ url_for('main.chat') }}" class="primary-button">
+                    Start Chatting
+                    <span>→</span>
+                </a>
+
+                <p class="hero-powered">
+                    ✦ Powered by Google Gemini AI
+                </p>
+
+            </div>
+
+            <!-- Visual -->
+            <div class="hero-visual">
+
+                <div class="orb-glow"></div>
+                <div class="orbit"></div>
+
+                <div class="hero-star"></div>
+                <div class="hero-star"></div>
+
+                <div class="hero-visual-caption">
+                    THINK · CREATE · EXPLORE
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+        <section class="features-section">
+
+            <h2>Everything You Need, <span class="gradient-text">In One Place</span></h2>
+
+            <p>Powerful AI capabilities to make your everyday work easier.</p>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon icon-purple">✦</div>
+                    <h3>AI Conversations</h3>
+                    <p>Ask questions, explore ideas and get helpful answers through AI.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon icon-blue">▣</div>
+                    <h3>Document Analysis</h3>
+                    <p>Upload supported documents and understand their content with AI.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon icon-cyan">✧</div>
+                    <h3>Image Generation</h3>
+                    <p>Turn your creative ideas into visuals using AI image tools.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon icon-pink">⌘</div>
+                    <h3>Coding Assistance</h3>
+                    <p>Understand programming concepts and work through coding problems.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Aura Gemini AI. Built for learning, creativity and productivity.</p>
+    </footer>
+
+</body>
+</html>

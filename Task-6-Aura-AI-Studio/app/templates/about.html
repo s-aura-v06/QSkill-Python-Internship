@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
+
+    <title>About - Aura Gemini AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="{{ url_for('main.home') }}" class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 100 100" class="gemini-logo" aria-label="Aura Gemini logo" role="img">
+                    <defs>
+                        <linearGradient id="geminiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="28%" stop-color="#4285f4"/>
+                            <stop offset="53%" stop-color="#34a853"/>
+                            <stop offset="76%" stop-color="#fbbc05"/>
+                            <stop offset="100%" stop-color="#ef4444"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#geminiGradient)" d="M50 0 C55 0 57 22 67 33 C77 43 98 45 100 50 C98 55 77 57 67 67 C57 77 55 100 50 100 C45 100 43 77 33 67 C23 57 2 55 0 50 C2 45 23 43 33 33 C43 23 45 0 50 0 Z"/>
+                </svg>
+            </span>
+            <span>Aura <span class="logo-gradient">Gemini AI</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="{{ url_for('main.home') }}">Home</a>
+            <a href="{{ url_for('main.about') }}">About</a>
+            <a href="{{ url_for('main.contact') }}">Contact</a>
+            <a href="{{ url_for('main.chat') }}" class="nav-cta">Start Chatting ↗</a>
+        </nav>
+
+    </header>
+
+    <main class="about-container">
+
+        <section class="about-hero">
+
+            <div class="about-content">
+
+                <div class="hero-label">✦ ABOUT OUR PROJECT</div>
+
+                <h1>
+                    Discover the Power of
+                    <span class="gradient-text">AI</span>
+                </h1>
+
+                <p>
+                    Aura Gemini AI is an intelligent AI assistant designed
+                    to make learning, creativity and everyday problem-solving
+                    easier.
+                </p>
+
+                <p>
+                    Our goal is to bring useful AI capabilities together
+                    in one simple, accessible and user-friendly workspace.
+                </p>
+
+                <a href="{{ url_for('main.chat') }}" class="primary-button">
+                    Explore AI <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="about-visual">
+                <div class="about-brain">✦</div>
+                <div class="about-visual-text">INTELLIGENCE · INNOVATION · IDEAS</div>
+            </div>
+
+        </section>
+
+        <section class="about-cards">
+
+            <article class="about-card">
+                <h3>🎯 Our Purpose</h3>
+                <p>
+                    To make AI easier to explore and use for learning,
+                    creativity and productivity.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <h3>⚡ AI Powered Experience</h3>
+                <p>
+                    An interactive workspace designed around intelligent
+                    conversations and helpful AI tools.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <h3>💻 Technology</h3>
+                <p>
+                    Built using Python, Flask, HTML, CSS, JavaScript
+                    and Google's Gemini API.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <h3>👨‍💻 Developer</h3>
+                <p>
+                    Designed and developed by Saurabh Chavan with a focus
+                    on problem-solving and practical learning.
+                </p>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Aura Gemini AI. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

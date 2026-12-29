@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
+
+    <title>AI Chat - Aura Gemini AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="{{ url_for('main.home') }}" class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 100 100" class="gemini-logo" aria-label="Aura Gemini logo" role="img">
+                    <defs>
+                        <linearGradient id="geminiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="28%" stop-color="#4285f4"/>
+                            <stop offset="53%" stop-color="#34a853"/>
+                            <stop offset="76%" stop-color="#fbbc05"/>
+                            <stop offset="100%" stop-color="#ef4444"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path fill="url(#geminiGradient)" d="M50 0 C55 0 57 22 67 33 C77 43 98 45 100 50 C98 55 77 57 67 67 C57 77 55 100 50 100 C45 100 43 77 33 67 C23 57 2 55 0 50 C2 45 23 43 33 33 C43 23 45 0 50 0 Z"/>
+                </svg>
+            </span>
+
+            <span>Aura <span class="logo-gradient">Gemini AI</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="{{ url_for('main.home') }}">Home</a>
+            <a href="{{ url_for('main.about') }}">About</a>
+            <a href="{{ url_for('main.contact') }}">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main class="chat-page">
+
+        <div class="chat-layout">
+
+            <!-- Sidebar -->
+            <aside class="chat-sidebar">
+
+                <button type="button" class="new-chat-button" id="newChatBtn">
+                    ＋ New Chat
+                </button>
+
+                <h3 class="sidebar-heading">AI TOOLS</h3>
+
+                <div class="tool-list">
+
+                    <button class="tool-item active" type="button" data-mode="general">
+                        <span class="tool-icon">✦</span>
+                        General Knowledge
+                        <span class="tool-arrow">›</span>
+                    </button>
+
+                    <button class="tool-item" type="button" data-mode="image">
+                        <span class="tool-icon">▧</span>
+                        Image Generation
+                        <span class="tool-arrow">›</span>
+                    </button>
+
+                    <button class="tool-item" type="button" data-mode="document">
+                        <span class="tool-icon">▤</span>
+                        Document Q&A
+                        <span class="tool-arrow">›</span>
+                    </button>
+
+                    <button class="tool-item" type="button" data-mode="coding">
+                        <span class="tool-icon">⌘</span>
+                        Coding Help
+                        <span class="tool-arrow">›</span>
+                    </button>
+
+                    <button class="tool-item" type="button" data-mode="writing">
+                        <span class="tool-icon">✎</span>
+                        Creative Writing
+                        <span class="tool-arrow">›</span>
+                    </button>
+
+                    <button class="tool-item" type="button" data-mode="math">
+                        <span class="tool-icon">∑</span>
+                        Math & Logic
+                        <span class="tool-arrow">›</span>
+                    </button>
+
+                </div>
+
+                <div class="sidebar-bottom">
+                    <div class="sidebar-powered-icon">
+                        <span>✦</span>
+                        <span>Powered by Gemini AI</span>
+                    </div>
+                </div>
+
+            </aside>
+
+
+            <!-- Chat Main -->
+            <section class="chat-main">
+
+                <!-- Welcome -->
+                <div class="chat-welcome" id="welcomeSection">
+
+                    <div class="welcome-star">✦</div>
+
+                    <h1>
+                        Hello! How can I
+                        <span class="gradient-text">help you?</span>
+                    </h1>
+
+                    <p>
+                        Ask anything, explore your ideas or choose a tool to get started.
+                    </p>
+
+                    <div class="suggestion-list">
+
+                        <button class="suggestion-chip" type="button">
+                            ✦ Explain a complex topic simply
+                        </button>
+
+                        <button class="suggestion-chip" type="button">
+                            ⌘ Help me write some code
+                        </button>
+
+                        <button class="suggestion-chip" type="button">
+                            ✎ Write a creative story
+                        </button>
+
+                        <button class="suggestion-chip" type="button">
+                            ∑ Help me solve a problem
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Messages -->
+                <div class="message-area" id="messageArea" aria-live="polite">
+                </div>
+
+
+                <!-- Composer -->
+                <div class="chat-composer">
+
+                    <div class="attachment-preview" id="attachmentPreview" aria-live="polite"></div>
+                    <p class="upload-status" id="uploadStatus" role="status" aria-live="polite"></p>
+
+                    <form class="message-form" id="messageForm">
+
+                        <input
+                            type="file"
+                            id="fileInput"
+                            hidden
+                            accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.mpeg,.mpg,.avi"
+                            multiple
+                        >
+
+                        <button
+                            type="button"
+                            class="attach-button"
+                            id="attachButton"
+                            aria-label="Attach a file"
+                            title="Attach a file"
+                        >
+                            ＋
+                        </button>
+
+                        <textarea
+                            id="messageInput"
+                            placeholder="Ask Aura anything..."
+                            rows="1"
+                            aria-label="Write your message"
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            class="send-button"
+                            id="sendButton"
+                            aria-label="Send message"
+                        >
+                            ↑
+                        </button>
+
+                    </form>
+
+                    <p class="composer-note">
+                        AI can make mistakes. Please verify important information.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Markdown Library -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- DOMPurify Library -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

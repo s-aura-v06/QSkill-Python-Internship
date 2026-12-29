@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentiment Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                Sentiment<span>Analyzer</span>
+            </a>
+
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container">
+
+                <div class="heading">
+
+                    <span class="tagline">TEXT ANALYSIS TOOL</span>
+
+                    <h1>Understand the Emotion Behind Your Words</h1>
+
+                    <p>
+                        Analyze your text and discover whether
+                        the sentiment is Positive, Negative or Neutral.
+                    </p>
+
+                </div>
+
+
+                <!-- Analyzer Form -->
+                <div class="analyzer-card">
+
+                    <form method="POST">
+
+                        <label for="text">Enter Your Text</label>
+
+                        <textarea
+                            id="text"
+                            name="text"
+                            placeholder="Type or paste your text here..."
+                            required
+                        >{{ text }}</textarea>
+
+                        <button type="submit">
+                            Analyze Sentiment
+                        </button>
+
+                    </form>
+
+
+                    <!-- Result -->
+                    {% if sentiment %}
+
+                    <div class="result-card" id="result">
+
+                        <h2>Analysis Result</h2>
+
+                        <div class="sentiment-result {{ sentiment|lower }}">
+                            {{ sentiment }}
+                        </div>
+
+                        <div class="scores">
+
+                            <div class="score-box">
+                                <span>Polarity</span>
+                                <h3>{{ polarity }}</h3>
+                            </div>
+
+                            <div class="score-box">
+                                <span>Subjectivity</span>
+                                <h3>{{ subjectivity }}</h3>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="about" id="about">
+
+            <div class="container">
+
+                <h2>About This Project</h2>
+
+                <p>
+                    This application uses Natural Language Processing
+                    to analyze user-entered text and identify its
+                    sentiment using the TextBlob library.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <h3>Positive</h3>
+                        <p>Identifies positive expressions and opinions.</p>
+                    </div>
+
+                    <div class="feature">
+                        <h3>Negative</h3>
+                        <p>Identifies negative expressions and opinions.</p>
+                    </div>
+
+                    <div class="feature">
+                        <h3>Neutral</h3>
+                        <p>Identifies neutral or objective statements.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>Sentiment Analyzer</h3>
+
+            <p>Developed by Saurav Chavan</p>
+
+            <p class="technology">
+                Python | Flask | TextBlob
+            </p>
+
+            <div class="copyright">
+                &copy; 2026 Sentiment Analyzer. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Automatic Result Scroll -->
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+
+            const result = document.getElementById("result");
+
+            if (result) {
+                result.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
